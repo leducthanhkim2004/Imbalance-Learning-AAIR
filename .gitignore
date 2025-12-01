@@ -29,7 +29,7 @@ data/
 dataselection/data/
 kim/data/
 */data/
-
+./data/
 # Training outputs / checkpoints / logs
 results/
 result_training/
