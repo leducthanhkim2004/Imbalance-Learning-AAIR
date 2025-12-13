@@ -1,0 +1,21 @@
+# This config is used for running model net 
+dataset: 'cifar10' 
+rand_number: 0
+workers: 4
+# model backbone
+# backbone: 'resnet32'
+backbone: 'resnet18'
+# model classifier
+classifier: 'dot_product_classifier'
+# Training related parameters
+gpu: 0
+start_epoch: 0
+epochs: 200
+batch_size: 128
+optimizer: 'sgd'
+learning_rate: 0.1
+momentum: 0.9
+weight_decay: 5e-4
+num_classes: 100
+cifar_root : './data'
+n_batches : 128

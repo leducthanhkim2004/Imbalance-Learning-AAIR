@@ -13,18 +13,18 @@ class cifar10_dataset(torchvision.datasets.CIFAR10):
         )
 
     def __getitem__(self, idx):
-        # ✅ Get raw HWC NumPy image + label from CIFAR10
+        # Get raw HWC NumPy image + label from CIFAR10
         image, label = self.data[idx], self.targets[idx]
 
-        # ✅ Convert NumPy → PIL (CRITICAL)
+        # Convert NumPy → PIL (CRITICAL)
         if not isinstance(image, Image.Image):
             image = Image.fromarray(image)
 
-        # ✅ Apply transform (ToTensor → CHW happens here)
+        # Apply transform (ToTensor → CHW happens here)
         if self.transform is not None:
             image = self.transform(image)
 
-        return image, label
+        return image, label, idx # change order
 if __name__ == '__main__':
     import pdb
     pdb.set_trace()
@@ -36,8 +36,8 @@ if __name__ == '__main__':
                                train=True,
                                download=True,
                                transform=transform)
-    trainloader = iter(trainset)
+    trainloader = iter(trainset)    
     data, label = next(trainloader)
-    print(data.shape)   # ✅ MUST be [3, 32, 32]
-    print(type(data))   # ✅ torch.Tensor
+    print(data.shape)   # MUST be [3, 32, 32]
+    print(type(data))   # torch.Tensor
     print(label)  
