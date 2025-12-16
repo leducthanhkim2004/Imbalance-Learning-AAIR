@@ -19,3 +19,7 @@ weight_decay: 5e-4
 num_classes: 100
 cifar_root : './data'
 n_batches : 128
+num_classes: 10
+#Implement weighted random sampler choices WeightedFixedSampler, WeightedRandomSampler
+sampling: "WeightedRandomSampler"
+alpha : 0.5

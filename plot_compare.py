@@ -5,7 +5,7 @@ import pandas as pd
 import seaborn as sns
 
 # --- CONFIG ---
-SEARCH_DIR = "."  # Directory to search for logs
+SEARCH_DIR = "imbalanced-DL-sampling/kim/results"  # Directory to search for logs
 OUTPUT_DIR = "results/compare" # Where to save the plots
 
 def find_all_log_files(start_dir):

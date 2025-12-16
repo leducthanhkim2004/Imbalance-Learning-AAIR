@@ -1,12 +1,18 @@
+## Experiments
+Checklist experiment for dynamic selection method run by LeKim
+### Dynamic Method
 ```bash
-# Run with dynamic method
-python ./paper_model.py --config config/cifar100.yaml --method dynamic_method --gpu 1
-
-# Run with random method
-python ./paper_model.py --config config/cifar100.yaml --method random_method --gpu 3
+python ./paper_model.py --config config/imbalance_cifar10.yaml --method dynamic_method --gpu 3
 ```
-still running 
-cifar10 -random method -gpu 3 vs 2 augmentation and 0,7 to 0.9 ratio selection
-will run 
-imbalance-cifar10 -random_method --gpu 2
-imbalance_cifar100 --random_method --gpu 0
+
+### Random Method
+```bash
+python ./paper_model.py --config config/imbalance_cifar100.yaml --method random_method --gpu 3
+```
+### Results and Progress
+
+| Date | Experiment | Status | Notes |
+|------|-----------|--------|-------|
+| 16/12/2025 | Weighted Batch Sampling | 🔄 In Progress |2 augmentations ,0.7-0.9 ratio selection,k-grouping=[20,50] |
+| 13/12/2025 | CIFAR-10 Random Method | ✅ Completed | GPU 3, 2 augmentations, 0.7-0.9 ratio selection |
+
